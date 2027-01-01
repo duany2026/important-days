@@ -121,12 +121,13 @@ var I18N = {
     "settings.show.leapTag": "闰月与闰日标记",
     "settings.current": "当前：{path}",
     "settings.notFound": "未找到数据文件。点「重新扫描」自动查找；在视图里点「+」添加日子时也会自动创建",
-    "settings.confirmStorage": "确认应用",
+    "settings.confirmStorage": "保存",
     "settings.pendingPath": "待应用",
+    "settings.changeNative": "更改",
     "settings.storageTitle": "数据与存储",
-    "settings.discard": "放弃更改",
+    "settings.discard": "取消",
     "settings.path.name": "文件路径",
-    "settings.path.desc": "扫描结果只填入路径。确认后切换，不迁移旧记录。新文件在首次添加时创建。",
+    "settings.path.desc": "扫描只列出候选。保存后切换，不移动原文件。",
     "settings.path.ph": "例如：笔记/重要日子.md",
     "settings.path.invalid": "路径需为以 .md 结尾且不含 .. 的库内路径（如：笔记/重要日子.md），已保留原值",
     "settings.scan.name": "自动扫描",
@@ -228,12 +229,13 @@ var I18N = {
     "settings.show.leapTag": "閏月與閏日標記",
     "settings.current": "目前：{path}",
     "settings.notFound": "未找到資料檔。點「重新掃描」自動尋找；在視圖裡點「+」新增日子時也會自動建立",
-    "settings.confirmStorage": "確認套用",
+    "settings.confirmStorage": "儲存",
     "settings.pendingPath": "待套用",
+    "settings.changeNative": "變更",
     "settings.storageTitle": "資料與儲存",
-    "settings.discard": "放棄變更",
+    "settings.discard": "取消",
     "settings.path.name": "檔案路徑",
-    "settings.path.desc": "掃描結果只填入路徑。確認後切換，不搬移舊記錄。新檔案在首次新增時建立。",
+    "settings.path.desc": "掃描只列出候選。儲存後切換，不移動原檔。",
     "settings.path.ph": "例如：筆記/重要日子.md",
     "settings.path.invalid": "路徑需為以 .md 結尾且不含 .. 的儲存庫內路徑（如：筆記/重要日子.md），已保留原值",
     "settings.scan.name": "自動掃描",
@@ -335,12 +337,13 @@ var I18N = {
     "settings.show.leapTag": "Leap month and leap day tags",
     "settings.current": "Current: {path}",
     "settings.notFound": "No data file found. Click \"Rescan\" to look for one; it is also created automatically when you add a day with \"+\" in the view.",
-    "settings.confirmStorage": "Apply changes",
+    "settings.confirmStorage": "Save",
     "settings.pendingPath": "Preview",
+    "settings.changeNative": "Change",
     "settings.storageTitle": "Data and storage",
-    "settings.discard": "Discard changes",
+    "settings.discard": "Cancel",
     "settings.path.name": "File path",
-    "settings.path.desc": "Scan results only fill the path. Apply to switch without moving records. New files are created on first entry.",
+    "settings.path.desc": "Scans list candidates only. Saving changes the path without moving files.",
     "settings.path.ph": "e.g. Notes/Important Days.md",
     "settings.path.invalid": "The path must be inside the vault, end with .md and contain no \"..\" (e.g. Notes/Important Days.md). The previous value was kept.",
     "settings.scan.name": "Auto scan",
@@ -2647,36 +2650,41 @@ var ImportantDaysView = class extends import_obsidian.ItemView {
   }
 };
 
-function settingsSection(containerEl, title) {
-  const Group = import_obsidian2.SettingGroup;
-  if (typeof Group === "function") {
-    const group = new Group(containerEl);
-    group.setHeading(title);
-    return group.listEl;
-  }
-  const heading = new import_obsidian2.Setting(containerEl).setName(title);
-  if (typeof heading.setHeading === "function") heading.setHeading();
-  return containerEl;
-}
-
 var ImportantDaysSettingTab = class extends import_obsidian2.PluginSettingTab {
   constructor(app, plugin) {
     super(app, plugin);
     this.plugin = plugin;
   }
 
+  // Share the row definitions with Obsidian versions before 1.13.
   display() {
-    const { containerEl } = this;
-    containerEl.empty();
-
+    this.containerEl.empty();
+    for (const def of this.getSettingDefinitions()) {
+      const row = new import_obsidian2.Setting(this.containerEl).setName(def.name);
+      if (def.desc) row.setDesc(def.desc);
+      def.render(row);
+    }
+  }
+  openDialog(title, build) {
+    const modal = new (class extends import_obsidian2.Modal {
+      close() { if (!this.contentEl.inert) super.close(); }
+      onClose() { this.contentEl.empty(); }
+    })(this.app);
+    modal.titleEl.setText(title);
+    modal.contentEl.addClass("id-config");
+    modal.onOpen = () => build(modal.contentEl, () => {
+      modal.contentEl.inert = false;
+      modal.close();
+    });
+    modal.open();
+  }
+  getSettingDefinitions() {
     const plugin = this.plugin;
-    const page = containerEl.createDiv("id-preferences");
-    const displayEl = settingsSection(page, tr("settings.display.section"));
+    const rows = [];
     const displayKeys = ["zodiac", "constellation", "lunar", "leapTag"];
     for (const key of displayKeys) {
-      new import_obsidian2.Setting(displayEl)
-        .setName(tr("settings.show." + key))
-        .addToggle((toggle) => {
+      rows.push({name:tr("settings.show." + key), render: row => {
+        row.addToggle((toggle) => {
           toggle.setValue(plugin.settings.display[key]);
           toggle.onChange(async (value) => {
             const old = plugin.settings.display[key];
@@ -2691,14 +2699,30 @@ var ImportantDaysSettingTab = class extends import_obsidian2.PluginSettingTab {
             plugin.refreshView();
           });
         });
+      }});
     }
 
-    const fold = page.createEl("details");
-    const summary = fold.createEl("summary", { text: tr("settings.storageTitle") });
+    rows.push({name:tr("settings.storageTitle"), render: row => {
+      row.settingEl.addClass("id-destination");
+      const refresh = () => row.setDesc(this.destination());
+      refresh();
+      row.addButton(btn => btn.setButtonText(tr("settings.changeNative")).onClick(() => {
+        this.openDialog(tr("settings.storageTitle"), (el,close) => this.storage(el,close,() => {
+          close();
+          refresh();
+        }));
+      }));
+    }});
+    return rows;
+  }
+  destination() {
+    const path = this.plugin.settings.dataFile;
+    return path ? (this.app.vault.getAbstractFileByPath(path) instanceof import_obsidian2.TFile ? path : tr("settings.scan.none") + ": " + path) : tr("settings.scan.none");
+  }
+  storage(fold, close, done) {
+    const plugin = this.plugin;
     const committed = plugin.settings.dataFile;
     const exists = this.app.vault.getAbstractFileByPath(committed) instanceof import_obsidian2.TFile;
-    summary.createDiv({cls:"pref-path", text: committed ? tr("settings.current", {path: committed}) : tr("settings.notFound")});
-    fold.open = !exists;
     if (committed && !exists) fold.createDiv({cls:"pref-path", text:tr("settings.notFound")});
     let draft = committed || dataFormat(I18N_LANG).file, input, selected, busy = false;
     const row = new import_obsidian2.Setting(fold).setName(tr("settings.path.name")).setDesc(tr("settings.path.desc"));
@@ -2739,7 +2763,7 @@ var ImportantDaysSettingTab = class extends import_obsidian2.PluginSettingTab {
       } catch { new import_obsidian2.Notice(tr("notice.readFail")); }
       finally { b.setDisabled(false); }
     }));
-    actions.addButton(b => b.setButtonText(tr("settings.discard")).onClick(() => { if (!busy) this.display(); }));
+    actions.addButton(b => b.setButtonText(tr("settings.discard")).onClick(() => { if (!busy) close(); }));
     actions.addButton(b => b.setCta().setButtonText(tr("settings.confirmStorage")).onClick(async () => {
       if (busy) return;
       const node = this.app.vault.getAbstractFileByPath(draft);
@@ -2751,12 +2775,13 @@ var ImportantDaysSettingTab = class extends import_obsidian2.PluginSettingTab {
       try {
         if (node) await this.app.vault.read(node);
         if (!fold.isConnected || node !== this.app.vault.getAbstractFileByPath(draft) || committed !== plugin.settings.dataFile) throw Error();
-        if (await plugin.switchPath(draft) && fold.isConnected) this.display();
+        if (await plugin.switchPath(draft) && fold.isConnected) done();
       } catch { new import_obsidian2.Notice(tr("notice.readFail")); }
       finally { busy = false; fold.inert = false; }
     }));
 
   }
+
 };
 
 var DEFAULT_SETTINGS = {
