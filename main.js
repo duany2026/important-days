@@ -100,7 +100,7 @@ var I18N = {
     "modal.lunarDate": "农历日期",
     "modal.leapMonth": "闰月（农历生日专用）",
     "modal.dateHint": "选择日期的年、月、日",
-    "modal.lunarHint": "勾选后输入农历日期，系统会自动转换为公历显示；年份填农历年（腊月出生注意和公历年差一年）",
+    "modal.lunarHint": "请填写农历年份，腊月出生时可能与公历年份不同。",
     "modal.cancel": "取消",
     "modal.save": "保存",
     "modal.delete": "删除",
@@ -208,7 +208,7 @@ var I18N = {
     "modal.lunarDate": "農曆日期",
     "modal.leapMonth": "閏月（農曆生日專用）",
     "modal.dateHint": "選擇日期的年、月、日",
-    "modal.lunarHint": "勾選後輸入農曆日期，系統會自動轉換為公曆顯示；年份填農曆年（臘月出生注意與公曆年差一年）",
+    "modal.lunarHint": "請填寫農曆年份，臘月出生時可能與公曆年份不同。",
     "modal.cancel": "取消",
     "modal.save": "儲存",
     "modal.delete": "刪除",
@@ -316,7 +316,7 @@ var I18N = {
     "modal.lunarDate": "Lunar date",
     "modal.leapMonth": "Leap month (lunar birthdays only)",
     "modal.dateHint": "Pick the year, month and day",
-    "modal.lunarHint": "Enter the date in the Chinese lunar calendar; it shows converted to the Gregorian calendar. Use the lunar year (a birth in the 12th lunar month can be one year behind the Gregorian year).",
+    "modal.lunarHint": "Use the lunar year. For births in the last lunar month, it may differ from the Gregorian year.",
     "modal.cancel": "Cancel",
     "modal.save": "Save",
     "modal.delete": "Delete",
@@ -2013,10 +2013,8 @@ var ImportantDaysView = class extends import_obsidian.ItemView {
     }
     typeGroup.appendChild(typeLabel);
     typeGroup.appendChild(typeSelect);
-    const typeHint = doc.createElement("div");
-    typeHint.className = "id-modal-hint";
-    typeHint.textContent = tr("modal.typeHint");
-    typeGroup.appendChild(typeHint);
+    nameInput.setAttribute("aria-label", nameLabel.textContent);
+    typeSelect.setAttribute("aria-label", typeLabel.textContent);
     modalNode.appendChild(typeGroup);
 
     const cycleGroup = doc.createElement("div");
@@ -2059,6 +2057,7 @@ var ImportantDaysView = class extends import_obsidian.ItemView {
       cycleMonthInput = null;
       cycleDayInput = null;
       const cycleType = cycleTypeSelect.value;
+      cycleHint.hidden = cycleType === "weekly";
 
       if (cycleType === "monthly") {
         const daySelect = doc.createElement("select");
@@ -2260,6 +2259,7 @@ var ImportantDaysView = class extends import_obsidian.ItemView {
 
     lunarCheck.addEventListener("change", () => {
       const isLunar = lunarCheck.checked;
+      lunarHint.hidden = !isLunar || typeSelect.value !== "birthday";
       if (!isLunar) leapMonthCheck.checked = false;
       updateMonths(isLunar);
       updateDays(isLunar);
@@ -2303,10 +2303,12 @@ var ImportantDaysView = class extends import_obsidian.ItemView {
     datePicker.appendChild(monthSelect);
     datePicker.appendChild(daySelect);
     dateGroup.appendChild(datePicker);
-    const dateHint = doc.createElement("div");
-    dateHint.className = "id-modal-hint";
-    dateHint.textContent = tr("modal.dateHint");
-    dateGroup.appendChild(dateHint);
+    const dateNames = I18N_LANG === "en" ? ["Year", "Month", "Day"] : ["年", "月", "日"];
+    [yearSelect, monthSelect, daySelect].forEach((field, i) => field.setAttribute("aria-label", dateNames[i]));
+    cycleTypeSelect.setAttribute("aria-label", cycleLabel.textContent);
+    lunarCheck.setAttribute("aria-label", lunarLabel.textContent);
+    leapMonthCheck.setAttribute("aria-label", leapMonthLabel.textContent);
+    datePicker.classList.add("id-ymd");
     modalNode.appendChild(dateGroup);
     modalNode.appendChild(lunarGroup);
     modalNode.appendChild(leapMonthGroup);
@@ -2324,7 +2326,7 @@ var ImportantDaysView = class extends import_obsidian.ItemView {
       dateGroup.style.display = isCycle ? "none" : "block";
       lunarGroup.style.display = isCycle || !isBirthday ? "none" : "block";
       leapMonthGroup.classList.toggle("is-visible", !isCycle && isBirthday && lunarCheck.checked);
-      lunarHint.style.display = isCycle || !isBirthday ? "none" : "block";
+      lunarHint.hidden = !isBirthday || !lunarCheck.checked;
 
       if (!isBirthday && lunarCheck.checked) {
         savedLunar = { leap: leapMonthCheck.checked, day: daySelect.value, month: monthSelect.value, year: yearSelect.value };
@@ -2603,11 +2605,12 @@ var ImportantDaysView = class extends import_obsidian.ItemView {
           const ask = new import_obsidian.Modal(this.app);
           confirmModalRef = ask;
           ask.modalEl.addClass("id-modal", "id-modal-confirm");
-          ask.contentEl.createEl("p", { text: tr("modal.discard") });
+          ask.contentEl.addClass("id-modal-content");
+          ask.contentEl.createEl("p", { cls: "id-confirm-msg", text: tr("modal.discard") });
           const row = ask.contentEl.createDiv("id-modal-btns");
           const stay = row.createEl("button", { text: tr("modal.cancel") });
           stay.onclick = () => ask.close();
-          row.createEl("button", { text: tr("modal.discardAction") }).onclick = () => { ask.close(); removeOverlay(); };
+          row.createEl("button", { cls: "id-modal-danger", text: tr("modal.discardAction") }).onclick = () => { ask.close(); removeOverlay(); };
           ask.onClose = () => { confirmModalRef = null; };
           ask.open(); stay.focus();
           return;
@@ -2671,6 +2674,7 @@ var ImportantDaysSettingTab = class extends import_obsidian2.PluginSettingTab {
       onClose() { this.contentEl.empty(); }
     })(this.app);
     modal.titleEl.setText(title);
+    modal.modalEl.addClass("id-storage-dialog");
     modal.contentEl.addClass("id-config");
     modal.onOpen = () => build(modal.contentEl, () => {
       modal.contentEl.inert = false;
