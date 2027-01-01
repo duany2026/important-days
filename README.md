@@ -1,44 +1,28 @@
-# 重要日子
+# 重要日子 · Important Days
 
-记录生活中的重要日子：纪念日、生日、周期事件。支持倒计时、农历公历互转、属相星座显示，适配桌面端和移动端。数据就是你自己库里的一个 Markdown 笔记，插件完全不联网。
+在一篇 Markdown 笔记里管理纪念日、农历和公历生日、周期事件。打开卡片视图即可查看倒计时，14 天内的事件会高亮。
 
-安装：Obsidian 设置 → 第三方插件 → 浏览，搜「Important Days」→ 安装启用。手动安装 / BRAT 方式见[文末](#安装)。
+[English](./README_EN.md) · [安装](#安装) · [快速开始](#快速开始) · [隐私与权限](#隐私与权限) · [反馈](https://github.com/duany2026/important-days/issues)
 
-## Important Days
+支持 Obsidian 0.15.0 及以上版本的桌面端和移动端。界面跟随 Obsidian 的语言设置，支持简体中文、繁体中文和英文。
 
-Important Days tracks anniversaries, birthdays, and recurring events in one plain Markdown note inside your vault — countdowns, anniversary counts, ages, Chinese zodiac animals and signs, lunar/solar conversion. No network requests, no account, no telemetry.
+## 快速开始
 
-- **UI languages**: follows Obsidian's language — Simplified Chinese, Traditional Chinese, or English; anything else falls back to English. No separate setting.
-- **Data file**: headings and markers are read in all three languages (`## Anniversaries` / `## 纪念日`, `lunar` / `农历`, `weekly` / `每周`, …); a new note is written in your interface language (`Important Days.md` in English, `重要日子.md` in Chinese), entries added to an existing note keep that note's language, and switching language never rewrites or splits your file.
-- **Usage**: heart ribbon icon (or "Open view" command) → "+" to add; double-click (long-press on touch) to edit; events within 14 days are highlighted. Settings → "Card display" toggles zodiac, constellation, lunar date and leap-month marker (all on by default).
-- **Compatibility**: Obsidian `>= 0.15.0`, desktop and mobile. MIT license — see [LICENSE](./LICENSE).
+1. 点击心形图标或运行「打开重要日子」。点右上角「+」，选择纪念日、生日或周期事件。
+2. 填写名称和日期，确认后保存。电脑双击卡片、手机长按卡片即可编辑；删除入口在编辑弹窗内。
+3. **农历生日**要填写农历年份，尤其是腊月出生时，年份可能与公历不同。闰月生日遇到没有对应闰月的年份，按普通月处理。
+4. **周期事件**可按周、月、季度或年重复。每月 31 日遇到 4 月按 30 日计算，5 月仍按 31 日计算。每周重复使用星期，不涉及月底调整。
 
----
+## 设置与存储
 
-## 功能特性
-
-- **纪念日** — 显示下一次纪念日的倒计时天数、周年数、已相伴天数/月数
-- **生日** — 显示年龄、农历公历互转、属相、星座、已出生天数
-- **农历支持** — 支持农历日期输入与显示，含闰月生日（当年无闰月时自动按普通月处理）
-- **周期事件** — 每月 / 每季度 / 每年 / 每周的周期性提醒（日期超出当月天数时自动取当月最后一天）
-- **临近提醒** — 14 天内的事件倒计时高亮显示
-- **卡片显示开关** — 属相、星座、农历日期、闰月标注可各自关闭，默认全开
-- **深色模式 / 响应式** — 自动适配 Obsidian 主题，适配手机与电脑
-- **自动扫描** — 自动查找包含「# 重要日子」（或英文「# Important Days」）标题的 Markdown 文件作为数据文件
-- **简体 / 繁体 / English** — 界面语言跟随 Obsidian 设置，无需额外配置；其他语言显示英文
-
----
-
-## 使用方法
-
-1. 点击左侧边栏的「心形」图标或运行命令「打开重要日子」打开视图
-2. 点击右上角「+」添加日子（名称、类型、日期；生日可勾选农历/闰月）
-3. **电脑端双击卡片**、**手机端长按卡片**编辑；编辑弹窗中可删除
-4. 若数据文件路径提示不存在，在插件设置中点击「重新扫描」或新建包含「# 重要日子」标题的 Markdown 文件
+- **已有数据**：插件设置 → 数据与存储 → 更改 → 重新扫描。核对候选路径，选中正确文件后点击「保存」。扫描或取消不会提交新路径。
+- **多个结果**：文件的一级标题用于识别。请检查是否选中了备份。切换文件不会迁移或合并原记录。
+- **首次使用**：可指定以 `.md` 结尾的库内路径。目标不存在时，添加日子会创建文件。
+- **卡片显示**：属相、星座、农历日期和闰月标注可以分别关闭，不影响原文。临近日期的高亮是卡片提示，不是系统通知。
 
 ## 数据文件
 
-插件数据保存在一个 Markdown 文件中（默认自动扫描，也可在插件设置中手动指定/重新扫描）：
+插件数据保存在一个 Markdown 文件中（默认自动扫描，也可在「数据与存储」中指定路径或重新扫描）：
 
 ```markdown
 # 重要日子
@@ -85,43 +69,28 @@ Important Days tracks anniversaries, birthdays, and recurring events in one plai
 - 往已有文件里添加条目时，沿用这个文件原来的写法（中文文件里继续写中文，不会冒出英文）
 - 切换 Obsidian 界面语言后，原来的数据文件照常读写，不会被改写，也不会另起一个新文件
 
-## 设置项
-
-设置页分「数据文件」「卡片显示」两区：
-
-| 设置 | 说明 |
-| --- | --- |
-| 文件路径 | 数据文件的库内路径（如 `笔记/重要日子.md`）。**在「数据与存储」点击「更改」，在弹窗中点击「保存」才提交**，输入、失焦或选择扫描结果不会更改配置；不以 `.md` 结尾会弹提示并保留原值。文件不存在时，添加日子会自动创建 |
-| 自动扫描 | 按「`# 重要日子`」或「`# Important Days`」这个一级标题在库里找数据文件，找到多个时保留当前路径并列出候选，请手动指定；切换路径不会迁移旧记录。扫描换了文件，上面的路径框会跟着更新 |
-| 显示属相 / 星座 / 农历日期 / 闰月标注 | 卡片上这四段信息各自的显示开关，默认全开；只影响界面显示，不改数据文件 |
-
-其余使用说明都在本文档里：编辑方式见「使用方法」，手编格式与冲突保护见「数据文件」，14 天内倒计时高亮见「功能特性」。
-
-## 兼容性与隐私
-
-- Obsidian `>= 0.15.0`，桌面端与移动端均可用
-- 插件**完全不联网**：农历换算、属相与星座全部由随 `main.js` 分发的本地算法与数据表算出
-- 无账号要求，无付费功能，无遥测/统计，不上传任何用户数据；读写只发生在库内数据文件与插件自己的 `data.json` 设置
-
----
-
 ## 安装
 
-**社区市场（推荐）**：Obsidian 设置 → 第三方插件 → 浏览 → 搜「Important Days」→ 安装启用。客户端只逐个下载 `main.js`、`manifest.json`、`styles.css` 三份文件；插件不联网、无额外数据文件，更新也在同一页点一下即可。
+在 Obsidian 的「设置 → 第三方插件 → 浏览」搜索 **Important Days**，安装并启用。
 
-**手动安装**（比如所在网络打不开社区插件浏览器）：
+**手动安装**：从 [GitHub Releases](https://github.com/duany2026/important-days/releases/latest) 下载 `main.js`、`manifest.json`、`styles.css`，直接放入库内的 `.obsidian/plugins/important-days/`，重启 Obsidian 后启用 **Important Days**。也可解压发行附件中的插件 ZIP，把解压出的插件文件夹放进 `.obsidian/plugins/`，避免重复嵌套。
 
-1. 打开本仓库的 [Releases 页面](https://github.com/duany2026/important-days/releases)，下载最新版本里的 `important-days-<版本号>.zip`
-2. 解压，得到文件夹 `important-days`
-3. 打开你的 Obsidian 笔记库文件夹，进入隐藏目录 `.obsidian/plugins/`（如果没见过这个目录：在 Obsidian 里点左下角仓库图标 →「在系统资源管理器中显示仓库」，进去就能看到 `.obsidian`）
-4. 把解压出的 `important-days` 文件夹整个放进去，变成 `.obsidian/plugins/important-days/`（里面应有 `main.js`、`manifest.json`、`styles.css`）
-5. 重启 Obsidian → 设置 → 第三方插件 → 关闭「受限模式」（旧版叫「安全模式」）→ 在已安装插件列表中启用「Important Days」（社区插件浏览器、已安装列表、设置侧栏这三处显示 manifest 里的英文名；应用内界面跟随 Obsidian 的语言设置，中文界面下仍显示「重要日子」）
+**升级**：先备份笔记和设置。手动升级时停用插件，仅替换以上三个文件，保留 `data.json`。
 
-**BRAT**：安装 [BRAT](https://github.com/TfTHacker/obsidian42-brat) 插件，添加仓库地址 `https://github.com/duany2026/important-days`，可自动更新。
+## 隐私与权限
 
----
+不联网。倒计时、农历转换和属相计算均在本机完成。扫描只在当前库内查找候选笔记，日子写入选定的 Markdown 文件，偏好保存在 `data.json`。
+
+无需账号或付费，无广告、无遥测。源代码公开，采用 [MIT 许可证](./LICENSE)。作者：[duany](https://github.com/duany2026)。
+
+## 开发
+
+运行 `node scripts/check-i18n.mjs` 和 `node scripts/check-regressions.mjs`。
 
 ## 版本记录
+
+<details>
+<summary>展开版本记录</summary>
 
 ### 1.5.6（2027-01-02）
 
@@ -280,20 +249,4 @@ Important Days tracks anniversaries, birthdays, and recurring events in one plai
 - 修复：农历月仅 29 天时输入「三十」（如腊月三十）导致跨月错位（现自动取该月最后一天）
 - 修复：外部修改数据文件后视图缓存未同步
 
----
-
-## 发布打包
-
-仓库根目录即插件目录，`main.js` 就是唯一源码，没有构建步骤。`.github/workflows/release.yml` 由**推送 tag** 触发，tag 必须与 `manifest.json` 里的 `version` 逐字相同、**不带 `v` 前缀**——社区目录是按「tag == manifest.version」去找发行版的，带 `v` 的 tag 它认不到（本仓库早期的 `v1.4.0`、`v1.4.1` 就属于这种）。工作流先拦下不合格的 tag，再校验版本号是 `x.y.z` 三段式、`versions.json` 已登记该版本、`node --check main.js` 通过、`scripts/check-i18n.mjs` 三语词典完整。
-
-发行版上传**四个附件**：`main.js`、`manifest.json`、`styles.css` 三份独立文件，外加手动安装用的 `important-days-<版本号>.zip`。三份独立附件是必须的——从社区目录安装时 Obsidian 只逐个下载这三份，ZIP 它不认；`versions.json`、`README.md`、`LICENSE` 只进 ZIP。那三份文件另有 `actions/attest` 生成的构建来源证明。
-
-ZIP 内逐个点名上述六个文件，**不含 `data.json`**——其中存有作者本机的数据文件路径设置，会让新用户首次启动时跳过自动扫描，并指向一个他们库里不存在的文件。`.gitignore` 也已排除它。
-
-发版前版本号要对齐四处：`manifest.json`、`versions.json`（新增一行，值是该版本要求的 `minAppVersion`）、`main.js` 头部注释、本文「版本记录」新增 `### <版本号>（日期）` 一节——发行说明就是从这一节提取的，漏写会退回一句只有版本号的占位说明。
-
-发布令牌：工作流先试仓库 Secret `RELEASE_TOKEN`，用它发布时发行版页面的发布人是令牌属主；该 Secret 缺失或**已过期**时自动退回内置 `GITHUB_TOKEN`，发布人显示为 `github-actions[bot]`。
-
-## License
-
-MIT — 见 [LICENSE](./LICENSE)。作者：**duany**（[@duany2026](https://github.com/duany2026)）
+</details>
