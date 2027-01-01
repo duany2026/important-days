@@ -880,3 +880,38 @@
 .id-modal-checkbox.id-leap-month.is-visible {
   display: block;
 }
+
+.id-path-choices button { display: block; max-width: 100%; height: auto; padding: 8px; margin-block: 4px; white-space: normal; overflow-wrap: anywhere; }
+.important-days-container { container-type: inline-size; min-width: 0; }
+.important-days-container .id-cards-container { grid-template-columns: minmax(0, 1fr); overflow-anchor: none; }
+.important-days-container .id-card { min-width: 0; cursor: pointer; }
+.important-days-container .id-card-left, .important-days-container .id-header h2 { min-width: 0; overflow-wrap: anywhere; }
+.important-days-container .id-card-title, .id-modal .id-confirm-msg, .id-empty-path { overflow-wrap: anywhere; white-space: normal; }
+.important-days-container .id-card:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: -2px; }
+.important-days-container .id-card-right { flex: 0 0 auto; }
+.important-days-container .id-header-btns { flex-shrink: 0; }
+@container (max-width: 390px) {
+  .id-card { padding: 9px; gap: 6px; }
+  .id-card-title { font-size: 16px; }
+  .id-card-countdown-main { font-size: 26px; }
+  .id-card-countdown-word { font-size: 16px; }
+  .id-card-date-main { font-size: 14px; }
+  .id-card-date-sub, .id-card-next { font-size: 12px; }
+  .id-header { gap: 4px; flex-wrap: wrap; }
+  .id-header h2 { font-size: 17px; }
+  .id-cards-container { gap: 8px; }
+}
+.modal.id-modal.id-modal-day, .modal.id-modal.id-modal-confirm {
+  max-height: min(92vh, calc(var(--id-visible, 100vh) - 16px), calc(100vh - var(--keyboard-height, 0px) - 16px));
+  min-height: 0; overflow: hidden;
+}
+.id-modal .id-modal-content { min-height: 0; overflow-y: auto; scroll-padding-block: 8px; }
+.id-modal .id-date-picker select, .id-modal .id-cycle-value select { min-width: 0; flex: 1 1 0; max-width: 100%; }
+.id-modal .id-date-picker select:first-child { flex-grow: 1.35; }
+.id-modal .id-modal-btns { flex-wrap: wrap; }
+@media (max-height: 450px), (max-width: 380px) {
+  .modal.id-modal.id-modal-day, .modal.id-modal.id-modal-confirm { padding: 12px; }
+  .id-modal .id-modal-group { margin-bottom: 8px; }
+  .id-modal .id-date-picker { gap: 4px; }
+  .id-modal select { padding-inline: 5px 16px; }
+}

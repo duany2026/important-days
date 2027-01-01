@@ -45,6 +45,10 @@ var I18N = {
     "notice.dupDay": "已存在相同名称和日期的日子，请修改",
     "notice.badDate": "日期无效，请重新选择",
     "error.conflict": "数据文件已被外部修改，为避免覆盖手改内容未保存。请先刷新视图再重试",
+    "error.notes": "这条记录后有备注或正文，请在原笔记中处理后再删除或更改类型。",
+    "card.editHint": "双击、长按或按回车编辑",
+    "modal.discard": "放弃未保存的修改？",
+    "modal.discardAction": "放弃修改",
     "error.entryGone": "该记录已被外部改动，请刷新后重试",
     "view.initFail": "视图初始化失败",
     "view.renderFail": "视图渲染失败",
@@ -118,13 +122,13 @@ var I18N = {
     "settings.current": "当前：{path}",
     "settings.notFound": "未找到数据文件。点「重新扫描」自动查找；在视图里点「+」添加日子时也会自动创建",
     "settings.path.name": "文件路径",
-    "settings.path.desc": "数据文件的库内路径（如：笔记/重要日子.md）。通常用下方「重新扫描」自动查找即可；手动指定后失焦或回车才生效，文件不存在时添加日子会自动创建",
+    "settings.path.desc": "填写库内路径，如 笔记/重要日子.md。失焦或回车后切换，不迁移旧记录。目标不存在时，首次添加会创建文件。",
     "settings.path.ph": "例如：笔记/重要日子.md",
     "settings.path.invalid": "路径需为以 .md 结尾且不含 .. 的库内路径（如：笔记/重要日子.md），已保留原值",
     "settings.scan.name": "自动扫描",
     "settings.scan.btn": "重新扫描",
     "settings.scan.busy": "扫描中…",
-    "settings.scan.multi": "找到 {n} 个匹配文件，已使用第一个；其他候选可在「文件路径」中手动指定：{list}",
+    "settings.scan.multi": "找到 {n} 个文件，未自动切换。请在文件路径中指定：{list}",
     "settings.scan.found": "已找到：{path}",
     "settings.scan.same": "当前文件已是最新",
     "settings.scan.none": "未找到数据文件",
@@ -144,6 +148,10 @@ var I18N = {
     "notice.dupDay": "已存在相同名稱與日期的日子，請修改",
     "notice.badDate": "日期無效，請重新選擇",
     "error.conflict": "資料檔已被外部修改，為避免覆蓋手動修改的內容而未儲存。請先重新整理視圖再試",
+    "error.notes": "此記錄後有備註或正文，請先在原筆記中處理再刪除或變更類型。",
+    "card.editHint": "按兩下、長按或按 Enter 編輯",
+    "modal.discard": "放棄未儲存的變更？",
+    "modal.discardAction": "放棄變更",
     "error.entryGone": "該記錄已被外部改動，請重新整理後再試",
     "view.initFail": "視圖初始化失敗",
     "view.renderFail": "視圖渲染失敗",
@@ -217,13 +225,13 @@ var I18N = {
     "settings.current": "目前：{path}",
     "settings.notFound": "未找到資料檔。點「重新掃描」自動尋找；在視圖裡點「+」新增日子時也會自動建立",
     "settings.path.name": "檔案路徑",
-    "settings.path.desc": "資料檔在儲存庫內的路徑（如：筆記/重要日子.md）。通常用下方「重新掃描」自動尋找即可；手動指定後失焦或按 Enter 才生效，檔案不存在時新增日子會自動建立",
+    "settings.path.desc": "填寫庫內路徑，如 筆記/重要日子.md。失焦或按 Enter 後切換，不搬移舊記錄。目標不存在時，首次新增會建立檔案。",
     "settings.path.ph": "例如：筆記/重要日子.md",
     "settings.path.invalid": "路徑需為以 .md 結尾且不含 .. 的儲存庫內路徑（如：筆記/重要日子.md），已保留原值",
     "settings.scan.name": "自動掃描",
     "settings.scan.btn": "重新掃描",
     "settings.scan.busy": "掃描中…",
-    "settings.scan.multi": "找到 {n} 個符合的檔案，已使用第一個；其他候選可在「檔案路徑」中手動指定：{list}",
+    "settings.scan.multi": "找到 {n} 個檔案，未自動切換。請在檔案路徑中指定：{list}",
     "settings.scan.found": "已找到：{path}",
     "settings.scan.same": "目前檔案已是最新",
     "settings.scan.none": "未找到資料檔",
@@ -243,6 +251,10 @@ var I18N = {
     "notice.dupDay": "An entry with this name and date already exists",
     "notice.badDate": "Invalid date, please pick again",
     "error.conflict": "The data file was changed outside the plugin, so nothing was saved to avoid overwriting your edits. Refresh the view and try again.",
+    "error.notes": "This entry has notes or other text. Handle it in the note before deleting or changing type.",
+    "card.editHint": "Double-click, hold or press Enter to edit",
+    "modal.discard": "Discard unsaved changes?",
+    "modal.discardAction": "Discard",
     "error.entryGone": "This entry was changed outside the plugin. Refresh and try again.",
     "view.initFail": "The view failed to load",
     "view.renderFail": "The view failed to render",
@@ -316,13 +328,13 @@ var I18N = {
     "settings.current": "Current: {path}",
     "settings.notFound": "No data file found. Click \"Rescan\" to look for one; it is also created automatically when you add a day with \"+\" in the view.",
     "settings.path.name": "File path",
-    "settings.path.desc": "Vault path of the data note (e.g. Notes/Important Days.md). Usually \"Rescan\" finds it for you. Saves on blur or Enter; if the note doesn't exist it's created when you add a day.",
+    "settings.path.desc": "Vault path, e.g. Notes/Important Days.md. Blur or press Enter to switch without moving records. Adding a day creates a missing file.",
     "settings.path.ph": "e.g. Notes/Important Days.md",
     "settings.path.invalid": "The path must be inside the vault, end with .md and contain no \"..\" (e.g. Notes/Important Days.md). The previous value was kept.",
     "settings.scan.name": "Auto scan",
     "settings.scan.btn": "Rescan",
     "settings.scan.busy": "Scanning…",
-    "settings.scan.multi": "Found {n} matching notes; using the first. Pick another under \"File path\": {list}",
+    "settings.scan.multi": "Found {n} files. No automatic switch. Set the file path manually: {list}",
     "settings.scan.found": "Found: {path}",
     "settings.scan.same": "The current file is up to date",
     "settings.scan.none": "No data file found",
@@ -791,6 +803,8 @@ function getLunarMonthDays(year, month) {
   return LUNAR_INFO[year - 1900] & (1 << (month + 3)) ? 30 : 29;
 }
 
+const lunarOffsets = [0];
+for (let y = 1900; y <= 2100; y++) lunarOffsets.push(lunarOffsets[y - 1900] + getLunarYearDays(y));
 function solarToLunar(date) {
   let year = date.getFullYear();
 
@@ -804,17 +818,16 @@ function solarToLunar(date) {
   if (offset < 0) {
     return null;
   }
-  let lunarYear = 1900;
-  let daysInYear = getLunarYearDays(lunarYear);
+  if (offset >= lunarOffsets[lunarOffsets.length - 1]) return null;
+  let lo = 0, hi = lunarOffsets.length - 1;
+  while (lo + 1 < hi) {
+    const mid = (lo + hi) >> 1;
+    if (lunarOffsets[mid] <= offset) lo = mid;
+    else hi = mid;
+  }
+  const lunarYear = 1900 + lo;
+  offset -= lunarOffsets[lo];
 
-  while (offset >= daysInYear) {
-    offset -= daysInYear;
-    lunarYear++;
-    daysInYear = getLunarYearDays(lunarYear);
-  }
-  if (lunarYear > 2100) {
-    return null;
-  }
 
   const leapMonth = getLeapMonth(lunarYear);
   let isLeap = false;
@@ -863,11 +876,8 @@ function lunarToSolar(year, month, day, isLeap = false) {
     return null;
   }
 
-  let offset = 0;
+  let offset = lunarOffsets[year - 1900];
 
-  for (let y = 1900; y < year; y++) {
-    offset += getLunarYearDays(y);
-  }
 
   const leapMonth = getLeapMonth(year);
   for (let m = 1; m < month; m++) {
@@ -957,11 +967,9 @@ function isValidCycleValue(cycleType, value) {
 // 与 Obsidian 的判定一致：首行恰好是 --- 才算属性区开始，结束于下一行行首的 ---。
 // Obsidian 不校验 YAML 内容是否合法（无效属性同样整块隐藏），... 也不是结束标记。
 function frontmatterEnd(lines) {
-  if (!/^\uFEFF?---\r?$/.test(lines[0] || "")) return -1;
-  for (let i = 1; i < lines.length; i++) {
-    if (/^---/.test(lines[i])) return i;
-  }
-  return -1;
+  if (!/^\uFEFF?---[ \t]*\r?$/.test(lines[0] || "")) return -1;
+  for (let i = 1; i < lines.length; i++) if (/^---[ \t]*\r?$/.test(lines[i])) return i;
+  return lines.length;
 }
 
 function scanDayMarkdown(lines) {
@@ -970,6 +978,7 @@ function scanDayMarkdown(lines) {
   mask.fill(true, 0, start);
   let fence = null;
   for (let i = start; i < lines.length; i++) {
+    if (!fence && /^(?: {4}|\t)/.test(lines[i])) { mask[i] = true; continue; }
     const t = lines[i].trim();
     if (fence) {
       mask[i] = true;
@@ -983,7 +992,18 @@ function scanDayMarkdown(lines) {
       }
     }
   }
-  return { mask, openLine: fence ? fence.line : -1 };
+  const roots = [];
+  for (let i = start; i < lines.length; i++) {
+    if (!mask[i] && (/^#\s+/.test(lines[i].trim()) || isDataH1Line(lines[i].trim()))) roots.push(i);
+  }
+  const dataRoots = roots.filter(i => isDataH1Line(lines[i].trim()));
+  const first = dataRoots[0] ?? start;
+  const end = roots.find(i => i > first && dataRoots.length) ?? lines.length;
+  if (dataRoots.length) {
+    mask.fill(true, 0, first);
+    mask.fill(true, end);
+  } else if (roots.length) mask.fill(true);
+  return { mask, first, end, roots, dataRoots, openLine: fence ? fence.line : -1 };
 }
 
 function parseDays(content) {
@@ -1112,7 +1132,7 @@ function parseDays(content) {
     if (n > 0) {
       d.id = `${d.id}#${n + 1}`;
     }
-    d._key = `${d.id}|${d.type}`;
+    d._key = JSON.stringify([d.srcLine, d.type, d.srcText]);
   }
 
   return days;
@@ -1159,170 +1179,106 @@ function formatDayLine(day, lang = I18N_LANG) {
   }
   const dateStr = `${day.year}-${String(day.month).padStart(2, "0")}-${String(day.day).padStart(2, "0")}`;
   let line = `- ${day.name} | ${day._datePrefix || ""}${dateStr}${day._dateSuffix || ""}`;
-  if (day.isLunar) {
+  if (day.type === "birthday" && day.isLunar) {
     line += ` | ${day.type === "birthday" && day.isLeapMonth ? fmt.lunarLeap : fmt.lunar}`;
   }
   return line;
 }
 
-// 编辑保留原始 _key。保存只修改相对基线有变化的行，原文或所属小节冲突时整次拒写。
-function applyDaysUpdate(originalContent, currentDays, baseDays) {
-  const lines = originalContent.split("\n");
-  const usesCRLF = originalContent.includes("\r\n");
-  const fileLang = detectDaysFileLang(originalContent);
-  const fileFmt = dataFormat(fileLang);
-  const dayLineText = (d) => formatDayLine(d, fileLang) + (usesCRLF ? "\r" : "");
-  const SECTION_LABELS = fileFmt.sections;
-  const { mask: fencedLine, openLine } = scanDayMarkdown(lines);
-
-  const action = new Array(lines.length).fill(null);
-  const claimedKeys = /* @__PURE__ */ new Set();
-  const insertions = [];
-  const conflicts = [];
-
-  const daySignature = (d) => d.type === "cycle"
-    ? `cycle|${d.name}|${d.cycleType}|${d.cycleValue}`
-    : `day|${d.name}|${d.type}|${d.year}|${d.month}|${d.day}|${!!d.isLunar}|${!!d.isLeapMonth}`;
-  const baseByKey = /* @__PURE__ */ new Map();
-  for (const b of baseDays || []) {
-    if (typeof b.srcLine === "number" && b._key) baseByKey.set(b._key, b);
-  }
-
-  for (const d of currentDays) {
-    if (typeof d.srcLine === "number") {
-      claimedKeys.add(d._key);
-    } else {
-      insertions.push(d);
+function conflict() { throw new Error(tr("error.conflict")); }
+function recordKey(d) {
+  const value = d.type === "cycle" ? [d.cycleType, ...String(d.cycleValue).split("-").map(Number)]
+    : [d.year, d.month, d.day, !!d.isLunar, !!d.isLeapMonth];
+  return JSON.stringify([d.type, d.name.trim(), ...value]);
+}
+function validPath(path) {
+  return typeof path === "string" && /[^/]+\.md$/i.test(path) && !/[\\:*?"<>|\x00-\x1f]/.test(path)
+    && path.split("/").every(p => p && p === p.trim() && !p.endsWith(".") && p !== ".md");
+}
+function applyDaysUpdate(original, days, base) {
+  const eol = original.includes("\r\n") ? "\r\n" : "\n";
+  const lines = original.split("\n");
+  const { mask, first, end, roots, dataRoots, openLine } = scanDayMarkdown(lines);
+  if (first >= lines.length || dataRoots.length > 1 || (roots.length && !dataRoots.length)) conflict();
+  const lang = detectDaysFileLang(original), fmt = dataFormat(lang);
+  const current = new Map(days.filter(d => d._key).map(d => [d._key, d]));
+  const added = days.filter(d => !d._key);
+  const counts = new Map();
+  for (const d of days) counts.set(recordKey(d), (counts.get(recordKey(d)) || 0) + 1);
+  const edits = new Map(), injections = new Map(), tails = new Map();
+  const limit = openLine >= first ? Math.min(end, openLine) : end;
+  for (const old of base) {
+    const d = current.get(old._key), i = old.srcLine;
+    if (d && recordKey(d) === recordKey(old)) continue;
+    if (mask[i] || lines[i]?.trim() !== old.srcText || i >= limit) conflict();
+    if (d && counts.get(recordKey(d)) > 1) throw new Error(tr("notice.dupDay"));
+    if (d && d.type === old.type) {
+      edits.set(i, formatDayLine(d, lang) + (lines[i].endsWith("\r") ? "\r" : ""));
+      continue;
     }
-  }
-
-  const currentByLine = new Map(parseDays(originalContent).map(day => [day.srcLine, day]));
-  const markLine = (source, act) => {
-    const { srcLine, srcText, srcType } = source;
-    const latest = currentByLine.get(srcLine);
-    if (!latest || latest.srcType !== srcType || latest.srcText !== srcText) {
-      conflicts.push(srcText || "(未知行)");
-      return false;
+    if (d?.type === "cycle" && (old._datePrefix || old._dateSuffix)) throw new Error(tr("error.notes"));
+    let j = i + 1, last = i;
+    for (; j < end; j++) {
+      const row = lines[j];
+      if (!row.trim()) continue;
+      if (!mask[j] && /^(?:- |#{1,6}\s)/.test(row)) break;
+      if (!d || !/^(?:[ \t]+|>)/.test(row) || /^\s*(```|~~~)/.test(row)) throw new Error(tr("error.notes"));
+      last = j;
     }
-    action[srcLine] = act;
-    return true;
-  };
-
-  for (const b of baseDays || []) {
-    if (typeof b.srcLine === "number" && b._key && !claimedKeys.has(b._key)) {
-      markLine(b, "delete");
+    if (d) { added.push(d); tails.set(d, lines.slice(i + 1, last + 1)); }
+    for (let k = i; k <= last; k++) edits.set(k, null);
+  }
+  const inject = (at, rows) => injections.set(at, [...(injections.get(at) || []), ...rows]);
+  const created = new Set();
+  for (const d of added) {
+    if (counts.get(recordKey(d)) > 1) throw new Error(tr(d.type === "cycle" ? "notice.dupCycle" : "notice.dupDay"));
+    let header = -1, at = limit;
+    for (let i = first; i < limit; i++) {
+      if (mask[i]) continue;
+      const t = lines[i].trim();
+      if (header !== -1 && /^#{1,6}\s/.test(t)) { at = i; break; }
+      if (t.startsWith("## ") && sectionTypeOf(t.slice(3)) === d.type) header = i;
     }
-  }
-
-  for (const d of currentDays) {
-    if (typeof d.srcLine !== "number") continue;
-    if (d.srcType !== d.type) {
-      if (markLine(d, "delete")) {
-        insertions.push(d);
-      }
-    } else {
-      const base = baseByKey.get(d._key);
-      if (base && daySignature(d) === daySignature(base)) continue;
-      markLine(d, { day: d });
+    while (at > (header < 0 ? first : header + 1) && !lines[at-1].trim()) at--;
+    if (header < 0 && !created.has(d.type)) {
+      inject(at, ["", `## ${fmt.sections[d.type]}`]); created.add(d.type);
     }
+    inject(at, [formatDayLine(d, lang), ...(tails.get(d) || [])]);
   }
-
-  if (conflicts.length > 0) {
-    throw new Error(tr("error.conflict"));
-  }
-
-  // 排队中的快照可能包含上一笔已落盘的新增行。
-  // 同名同日的生日和纪念日可以共存，只在同类小节内去重。
-  const remaining = new Set();
-  for (const [i, day] of currentByLine) {
-    if (action[i] === "delete") continue;
-    const text = action[i] ? formatDayLine(action[i].day, fileLang) : day.srcText;
-    remaining.add(`${day.type}|${text.trim()}`);
-  }
-  const dedupedInsertions = insertions.filter(d =>
-    !remaining.has(`${d.type}|${formatDayLine(d, fileLang).trim()}`));
-
-  const insertAfter = /* @__PURE__ */ new Map();
-  const pendingByType = /* @__PURE__ */ new Map();
-  for (const d of dedupedInsertions) {
-    if (!pendingByType.has(d.type)) pendingByType.set(d.type, []);
-    pendingByType.get(d.type).push(dayLineText(d));
-  }
-
-  const sectionOf = (text) => {
-    const t = text.trim();
-    if (!t.startsWith("## ")) return null;
-    return sectionTypeOf(t.slice(3));
-  };
-
-  for (const [type, entries] of pendingByType) {
-    let headerIdx = -1;
-    let lastEntryIdx = -1;
-    for (let i = 0; i < lines.length; i++) {
-      if (fencedLine[i]) continue;
-      if (sectionOf(lines[i]) === type) {
-        headerIdx = i;
-        lastEntryIdx = i;
-        for (let j = i + 1; j < lines.length; j++) {
-          if (fencedLine[j]) continue;
-          const t = lines[j].trim();
-          if (t.startsWith("# ") || t.startsWith("## ")) break;
-          if (t.startsWith("- ")) lastEntryIdx = j;
-        }
-        break;
-      }
-    }
-    if (headerIdx === -1) continue;
-    const at = lastEntryIdx > headerIdx ? lastEntryIdx : headerIdx;
-    insertAfter.set(at, (insertAfter.get(at) || []).concat(entries));
-    pendingByType.delete(type);
-  }
-
   const out = [];
-  const end = openLine >= 0 && pendingByType.size ? openLine : lines.length;
-  for (let i = 0; i < end; i++) {
-    const a = action[i];
-    if (a !== "delete") {
-      out.push(a ? dayLineText(a.day) : lines[i]);
-    }
-    const ins = insertAfter.get(i);
-    if (ins) {
-      if (usesCRLF && out.length && !out[out.length - 1].endsWith("\r")) out[out.length - 1] += "\r";
-      out.push(...ins);
-    }
+  for (let i = 0; i <= lines.length; i++) {
+    if (injections.has(i)) out.push(...injections.get(i));
+    if (i < lines.length && edits.get(i) !== null) out.push(edits.get(i) ?? lines[i]);
   }
-  let result = out.join("\n");
-  if (usesCRLF && result.endsWith("\r")) result += "\n";
-  if (/^\s*$/.test(result)) result = "";
-
-  const eol = usesCRLF ? "\r\n" : "\n";
-  for (const [type, entries] of pendingByType) {
-    if (result.length > 0) {
-      if (!result.endsWith("\n")) result += result.endsWith("\r") ? "\n" : eol;
-      result += eol;
-    }
-    result += `## ${SECTION_LABELS[type] || type}${eol}${entries.join("\n")}\n`;
+  if (!dataRoots.length) {
+    const bom = first === 0 && out[0]?.startsWith("\uFEFF");
+    if (bom) out[0] = out[0].slice(1);
+    out.splice(first, 0, (bom ? "\uFEFF" : "") + "# " + fmt.h1, "");
   }
-
-  if (end < lines.length) result += lines.slice(end).join("\n");
-  const h1Lines = result.split("\n");
-  const { mask: h1Fence } = scanDayMarkdown(h1Lines);
-  let hasH1 = false;
-  for (let i = 0; i < h1Lines.length; i++) {
-    if (!h1Fence[i] && isDataH1Line(h1Lines[i].trim())) {
-      hasH1 = true;
-      break;
-    }
-  }
-  if (!hasH1) {
-    const fmEnd = frontmatterEnd(h1Lines);
-    const bom = result.startsWith("\uFEFF") ? "\uFEFF" : "";
-    const prefix = fmEnd < 0 ? bom : h1Lines.slice(0, fmEnd + 1).join("\n").replace(/\r$/, "") + eol;
-    const body = h1Lines.slice(fmEnd + 1).join("\n").replace(/^\uFEFF/, "").replace(/^(\r?\n)+/, "");
-    result = prefix + `# ${fileFmt.h1}${eol}${eol}${body}`;
+  const result = out.map(r => r.replace(/\r$/, "")).join(eol);
+  const fresh = parseDays(result);
+  if (fresh.length !== days.length) conflict();
+  for (const d of fresh) {
+    const key = recordKey(d);
+    if (!counts.get(key)) conflict();
+    counts.set(key, counts.get(key) - 1);
   }
   return result;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 var import_obsidian = require("obsidian");
 
@@ -1364,89 +1320,73 @@ var ImportantDaysView = class extends import_obsidian.ItemView {
   }
 
   async _onOpenInner() {
+    this._closed = false;
     this.contentEl.empty();
     this.rootEl = this.contentEl.createDiv("important-days-container");
-    let usedCache = false;
-    if (this.plugin._daysCache) {
-      this.days = this.plugin._daysCache.slice();
-      this._baseDays = this.plugin._daysCache.slice();
-      this.render();
-      usedCache = true;
-    } else {
-      this.rootEl.createDiv("id-loading").textContent = tr("view.loading");
-    }
-    try {
-      await this.loadDays();
-      this.plugin._daysCache = this.days.slice();
-      this.render();
-    } catch {
-      new import_obsidian.Notice(tr("notice.readFail"));
-      if (!usedCache) {
-        this.days = [];
-        this.render();
-      }
-    }
+    this.rootEl.createDiv("id-loading").textContent = tr("view.loading");
+    try { await this.loadDays(); } catch { new import_obsidian.Notice(tr("notice.readFail")); }
+    this.render();
+  }
+
+  acceptSnapshot(s) {
+    if (this._closed || this.plugin.settings.dataFile !== s.path) return;
+    this._snapshot = s;
+    this.days = s.days.slice();
+    this._baseDays = s.days;
   }
 
   async loadDays() {
-    const file = this.app.vault.getAbstractFileByPath(this.plugin.settings.dataFile);
-    if (file instanceof import_obsidian.TFile) {
-      const content = await this.app.vault.read(file);
-      this.days = parseDays(content);
-      this._baseDays = this.days.slice();
-    } else {
-      this.days = [];
-      this._baseDays = [];
-    }
+    const s = await this.plugin.readSnapshot();
+    if (s) this.acceptSnapshot(s);
   }
 
-  async saveDays() {
-    const daysSnapshot = this.days.slice();
-    const baseSnapshot = this._baseDays;
-    const run = () => this._saveDaysImpl(daysSnapshot, baseSnapshot);
-    const q = (this.plugin._writeQueue || Promise.resolve()).then(run, run);
-    this.plugin._writeQueue = q;
+  async saveDays(snapshot, days) {
+    const plugin = this.plugin;
+    const run = () => this._saveDaysImpl(snapshot, days);
+    const q = (plugin._writeQueue || Promise.resolve()).then(run, run);
+    plugin._writeQueue = q.catch(() => {});
     return q;
   }
 
-  async _saveDaysImpl(days, baseDays) {
-    const file = this.app.vault.getAbstractFileByPath(this.plugin.settings.dataFile);
-    this.plugin._selfSaving = true;
-    try {
-      if (file instanceof import_obsidian.TFile) {
-        let newContent;
-        if (typeof this.app.vault.process === "function") {
-          newContent = await this.app.vault.process(file, (original) =>
-            applyDaysUpdate(original, days, baseDays));
-        } else {
-          const original = await this.app.vault.read(file);
-          newContent = applyDaysUpdate(original, days, baseDays);
-          await this.app.vault.modify(file, newContent);
-        }
-        const fresh = parseDays(newContent);
-        this.days = fresh.map((d) => ({ ...d }));
-        this._baseDays = fresh;
-      } else {
-        const folderPath = this.plugin.settings.dataFile.substring(0, this.plugin.settings.dataFile.lastIndexOf("/"));
-        if (folderPath) {
-          await this.ensureFolderExists(folderPath);
-        }
-        const content = generateDaysContent(days);
-        await this.app.vault.create(this.plugin.settings.dataFile, content);
-        const fresh = parseDays(content);
-        this.days = fresh.map((d) => ({ ...d }));
-        this._baseDays = fresh;
+  async _saveDaysImpl(s, days) {
+    const { vault } = this.app, plugin = this.plugin;
+    const check = () => {
+      if (!s || plugin._closed || !validPath(s.path) || plugin.settings.dataFile !== s.path ||
+          plugin._switching || (vault.getAbstractFileByPath(s.path) || null) !== s.file) conflict();
+    };
+    check();
+    const { file, path } = s;
+    const transform = original => {
+      check();
+      if (original !== s.text) conflict();
+      return applyDaysUpdate(original, days, s.days);
+    };
+    let content, target = file;
+    if (file) {
+      if (typeof vault.process === "function") content = await vault.process(file, transform);
+      else {
+        content = transform(await vault.read(file));
+        if (await vault.read(file) !== s.text) conflict();
+        check();
+        await vault.modify(file, content);
       }
-    } finally {
-      this.plugin._selfSaving = false;
+    } else {
+      await this.ensureFolderExists(path.substring(0, path.lastIndexOf("/")));
+      check();
+      content = generateDaysContent(days);
+      if (parseDays(content).length !== days.length) conflict();
+      target = await vault.create(path, content);
     }
-    this.plugin._daysCache = this.days.slice();
-    for (const leaf of this.app.workspace.getLeavesOfType(VIEW_TYPE_IMPORTANT_DAYS)) {
-      if (leaf.view !== this && leaf.view instanceof ImportantDaysView) {
-        leaf.view.loadDays().then(() => leaf.view.render()).catch(() => {});
-      }
-    }
+    if (plugin.settings.dataFile !== path || vault.getAbstractFileByPath(path) !== target || plugin._closed) return;
+    plugin._epoch++;
+    const next = { path, file: target, text: content, days: parseDays(content) };
+    this.acceptSnapshot(next);
+    plugin.broadcast(next, this);
+    plugin.refreshView();
   }
+
+
+
 
   async ensureFolderExists(dirPath) {
     if (!dirPath) return;
@@ -1472,6 +1412,26 @@ var ImportantDaysView = class extends import_obsidian.ItemView {
   }
 
   _renderCards() {
+    if (!this.plugin.settings.dataFile) {
+      this._signature = null;
+      this.rootEl.empty();
+      const box = this.rootEl.createDiv("id-empty");
+      const hits = this.plugin._candidates || [];
+      box.createEl("p", { text: this.plugin._scanPending ? tr("settings.scan.busy") : hits.length ? tr("settings.scan.multi", { n: hits.length, list: hits.join(tr("list.sep")) }) : tr("settings.notFound") });
+      return;
+    }
+    const old = this.rootEl.querySelector(".id-cards-container");
+    const scroll = old?.scrollTop || 0;
+    const active = this.rootEl.ownerDocument.activeElement;
+    const context = JSON.stringify([formatDate(new Date()), this.plugin.settings.display, this.plugin.settings.dataFile, I18N_LANG]);
+    const signature = JSON.stringify([context, this._snapshot?.text, !!this._snapshot?.file]);
+    if (signature === this._signature && this.rootEl.querySelector(".id-header")) return;
+    this._signature = signature;
+    const reuse = context === this._context && old ? this._cards : null;
+    this._context = context;
+    this._cards = new Map();
+    for (const timer of this._pressTimers) window.clearTimeout(timer);
+    this._pressTimers.clear();
     this.rootEl.empty();
 
     const file = this.app.vault.getAbstractFileByPath(this.plugin.settings.dataFile);
@@ -1488,13 +1448,15 @@ var ImportantDaysView = class extends import_obsidian.ItemView {
     refreshBtn.title = tr("view.refresh");
     refreshBtn.setAttribute("aria-label", tr("view.refresh"));
     refreshBtn.addEventListener("click", async () => {
-      this.rootEl.empty();
-      this.rootEl.createDiv("id-loading").textContent = tr("view.loading");
+      if (refreshBtn.disabled) return;
+      refreshBtn.disabled = true;
+      this.plugin._preloadDays();
       try {
         await this.loadDays();
       } catch {
         new import_obsidian.Notice(tr("notice.readFail"));
       }
+      refreshBtn.disabled = false;
       this.render();
     });
 
@@ -1535,10 +1497,18 @@ var ImportantDaysView = class extends import_obsidian.ItemView {
     const sortedDays = this.getSortedDays();
 
     for (const day of sortedDays) {
-      this.renderCard(cardsContainer, day);
+      const key = JSON.stringify([day.type, day.id, day.srcText]);
+      let card = reuse?.get(key);
+      if (card) cardsContainer.appendChild(card);
+      else card = this.renderCard(cardsContainer, day);
+      if (card) {
+        card._day = day;
+        this._cards.set(key, card);
+      }
     }
+    cardsContainer.scrollTop = scroll;
+    if (active && cardsContainer.contains(active)) active.focus({ preventScroll: true });
 
-    this.uniformCardHeights(cardsContainer);
 
     if (this.days.length === 0) {
       const empty = this.rootEl.createDiv("id-empty");
@@ -1549,45 +1519,25 @@ var ImportantDaysView = class extends import_obsidian.ItemView {
     }
   }
 
-  uniformCardHeights(container) {
-    const cards = container.querySelectorAll(".id-card");
-    if (cards.length === 0) return;
-
-    cards.forEach(card => card.style.minHeight = "");
-
-    if (this._heightRaf) {
-      this._heightWindow.cancelAnimationFrame(this._heightRaf);
-    }
-    this._heightWindow = container.ownerDocument.defaultView || window;
-    this._heightRaf = this._heightWindow.requestAnimationFrame(() => {
-      this._heightRaf = null;
-      let maxHeight = 0;
-      cards.forEach(card => {
-        const height = card.getBoundingClientRect().height;
-        if (height > maxHeight) maxHeight = height;
-      });
-
-      cards.forEach(card => card.style.minHeight = `${maxHeight}px`);
-    });
-  }
-
   getSortedDays() {
-    return [...this.days].sort((a, b) => {
-      const daysA = this.getDaysUntilNext(a);
-      const daysB = this.getDaysUntilNext(b);
-      const na = Number.isFinite(daysA) ? daysA : Infinity;
-      const nb = Number.isFinite(daysB) ? daysB : Infinity;
-      return na - nb;
-    });
+    this._dates = new WeakMap();
+    return this.days.map(day => ({ day, delta: this.getDaysUntilNext(day) }))
+      .sort((a, b) => a.delta - b.delta).map(item => item.day);
   }
+
+
+
+
 
   getDaysUntilNext(day) {
     if (day.type === "cycle") {
       const nextDate = getNextCycleDate(day.cycleType, day.cycleValue);
+      this._dates?.set(day, nextDate);
       if (!nextDate || isNaN(nextDate.getTime())) return Infinity;
       return getDaysUntil(nextDate);
     } else if (day.type === "birthday") {
       const nextBirthday = this.getNextBirthday(day);
+      this._dates?.set(day, nextBirthday);
       if (!nextBirthday || isNaN(nextBirthday.getTime())) return Infinity;
       return getDaysUntil(nextBirthday);
     } else {
@@ -1604,6 +1554,7 @@ var ImportantDaysView = class extends import_obsidian.ItemView {
           next = createValidDate(year + 1, day.month - 1, day.day);
         }
       }
+      this._dates?.set(day, next);
       return getDaysUntil(next);
     }
   }
@@ -1632,9 +1583,7 @@ var ImportantDaysView = class extends import_obsidian.ItemView {
       next = isLeapMonthBirthday
         ? lunarToSolar(nextYear, day.month, day.day, true)
         : lunarToSolar(nextYear, day.month, day.day, false);
-      if (!next) {
-        next = new Date(nextYear, day.month - 1, day.day);
-      }
+      if (!next) return null;
     } else {
       next = new Date(nextYear, nextMonth, nextDay);
 
@@ -1651,11 +1600,9 @@ var ImportantDaysView = class extends import_obsidian.ItemView {
         const isLeapMonthBirthday = day.isLeapMonth && leapMonth === day.month;
 
         if (isLeapMonthBirthday) {
-          next = lunarToSolar(nextYear, day.month, day.day, true)
-            || new Date(nextYear, day.month - 1, day.day);
+          next = lunarToSolar(nextYear, day.month, day.day, true);
         } else {
-          next = lunarToSolar(nextYear, day.month, day.day, false)
-            || new Date(nextYear, day.month - 1, day.day);
+          next = lunarToSolar(nextYear, day.month, day.day, false);
         }
       } else {
         next = new Date(nextYear, nextMonth, nextDay);
@@ -1699,22 +1646,34 @@ var ImportantDaysView = class extends import_obsidian.ItemView {
           pressTimer = null;
         }
       };
-      card.addEventListener("touchstart", () => {
+      card.tabIndex = 0;
+      card.setAttribute("role", "button");
+      card.title = tr("card.editHint");
+      const edit = () => {
+        if (card.isConnected && !this._closed && !this._activeModal) this.showEditModal(card._day || day);
+      };
+      card.addEventListener("keydown", e => {
+        if (!e.repeat && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); edit(); }
+      });
+      let x, y;
+      card.addEventListener("touchstart", e => {
         cancelPress();
+        if (e.touches.length !== 1) return;
+        x = e.touches[0].clientX; y = e.touches[0].clientY;
         pressTimer = window.setTimeout(() => {
           this._pressTimers.delete(pressTimer);
           pressTimer = null;
-          this.showEditModal(day);
+          edit();
         }, 500);
         this._pressTimers.add(pressTimer);
       });
       card.addEventListener("touchend", cancelPress);
-      card.addEventListener("touchmove", cancelPress);
+      card.addEventListener("touchmove", e => {
+        if (e.touches.length !== 1 || Math.hypot(e.touches[0].clientX - x, e.touches[0].clientY - y) > 10) cancelPress();
+      }, { passive: true });
       card.addEventListener("touchcancel", cancelPress);
 
-      card.addEventListener("dblclick", () => {
-        this.showEditModal(day);
-      });
+      card.addEventListener("dblclick", edit);
 
       card.addEventListener("contextmenu", (e) => e.preventDefault());
 
@@ -1735,6 +1694,7 @@ var ImportantDaysView = class extends import_obsidian.ItemView {
       } else {
         this.renderAnniversaryCard(card, day, dateRow, rightArea);
       }
+      return card;
     } catch (e) {
       console.error("渲染卡片失败:", e);
       const errorCard = container.createDiv("id-card");
@@ -1760,7 +1720,7 @@ var ImportantDaysView = class extends import_obsidian.ItemView {
 
       const lunarDate = solarToLunar(solarDate);
 
-      const nextBirthdayForAge = this.getNextBirthday(day);
+      const nextBirthdayForAge = this._dates?.get(day) || this.getNextBirthday(day);
       const ageInfo = this.getBirthdayAgeInfo(day, nextBirthdayForAge);
       const todayStart = new Date();
       todayStart.setHours(0, 0, 0, 0);
@@ -1823,7 +1783,7 @@ var ImportantDaysView = class extends import_obsidian.ItemView {
         daysRow.textContent = tr("card.bornDays", { n: daysPassed });
       }
 
-      const nextBirthday = this.getNextBirthday(day);
+      const nextBirthday = nextBirthdayForAge;
       if (!nextBirthday || isNaN(nextBirthday.getTime())) {
         const countdownMain = rightArea.createDiv("id-card-countdown-main");
         countdownMain.textContent = "--";
@@ -1879,17 +1839,17 @@ var ImportantDaysView = class extends import_obsidian.ItemView {
       const mainEl = dateRow.createDiv("id-card-date-main");
       mainEl.textContent = `${fmtYMD(day.year, day.month, day.day)} ${weekDayOriginal}`;
 
-      const nextYearForAge = today.getFullYear();
-      let nextForAge = createValidDate(nextYearForAge, day.month - 1, day.day);
-      if (nextForAge < today) {
-        nextForAge = createValidDate(nextYearForAge + 1, day.month - 1, day.day);
+      let next = this._dates?.get(day);
+      if (!next) {
+        next = originalDate > today ? originalDate : createValidDate(today.getFullYear(), day.month - 1, day.day);
+        if (next < today) next = createValidDate(today.getFullYear() + 1, day.month - 1, day.day);
       }
       const completedYears = getAnniversaryYears(originalDate);
-      const isAnniversaryToday = getDaysUntil(nextForAge) === 0;
+      const isAnniversaryToday = getDaysUntil(next) === 0;
       let yearsText = null;
       if (isAnniversaryToday && completedYears > 0) {
         yearsText = tr("card.annivToday", { n: completedYears });
-      } else if (completedYears + 1 > 0) {
+      } else if (originalDate < today && completedYears >= 0) {
         yearsText = tr("card.annivSoon", { n: completedYears + 1 });
       }
       if (yearsText) {
@@ -1902,17 +1862,6 @@ var ImportantDaysView = class extends import_obsidian.ItemView {
         daysRow.textContent = tr("card.together", { d: daysPassed, m: monthsPassed });
       }
 
-      const nextYear = today.getFullYear();
-      const startDate = createValidDate(day.year, day.month - 1, day.day);
-      let next;
-      if (startDate > today) {
-        next = startDate;
-      } else {
-        next = createValidDate(nextYear, day.month - 1, day.day);
-        if (next < today) {
-          next = createValidDate(nextYear + 1, day.month - 1, day.day);
-        }
-      }
       const weekDayNext = getWeekDay(next);
       const nextRow = dateRow.createDiv("id-card-next");
       nextRow.textContent = tr("card.next", { date: `${fmtYMD(next.getFullYear(), next.getMonth() + 1, next.getDate())} ${weekDayNext}` });
@@ -1935,7 +1884,7 @@ var ImportantDaysView = class extends import_obsidian.ItemView {
 
   renderCycleCard(card, day, dateRow, rightArea) {
     try {
-      const nextDate = getNextCycleDate(day.cycleType, day.cycleValue);
+      const nextDate = this._dates?.get(day) || getNextCycleDate(day.cycleType, day.cycleValue);
       if (!nextDate || isNaN(nextDate.getTime())) {
         const mainEl = dateRow.createDiv("id-card-date-main");
         mainEl.textContent = day.name;
@@ -1987,16 +1936,22 @@ var ImportantDaysView = class extends import_obsidian.ItemView {
   }
 
   showDayModal(editDay) {
-    if (this._activeModal) {
-      this._activeModal.close();
+    const original = this._snapshot;
+    if (!original || original.path !== this.plugin.settings.dataFile || this.plugin._switching || this.plugin._scanPending) {
+      new import_obsidian.Notice(tr("notice.readFail"));
+      this.plugin.refreshView();
+      return;
     }
+    const draft = original.days.slice();
+    if (this._activeModal || this._saving) return;
     const modal = new import_obsidian.Modal(this.app);
     modal.modalEl.addClass("id-modal", "id-modal-day");
     modal.contentEl.addClass("id-modal-content");
     const modalNode = modal.contentEl;
     const doc = modalNode.ownerDocument;
     const win = doc.defaultView || window;
-    const removeOverlay = () => modal.close();
+    let finished = false;
+    const removeOverlay = () => { finished = true; modal.close(); };
     let confirmModalRef = null;
     const sweepChrome = () => this.sweepModalChrome(modal);
     sweepChrome();
@@ -2079,7 +2034,11 @@ var ImportantDaysView = class extends import_obsidian.ItemView {
     let cycleMonthInput = null;
     let cycleDayInput = null;
 
+    const cycleDrafts = new Map();
+    let priorCycle;
     const updateCycleValueInput = () => {
+      if (priorCycle) cycleDrafts.set(priorCycle, [cycleValueInput?.value, cycleMonthInput?.value, cycleDayInput?.value]);
+      priorCycle = cycleTypeSelect.value;
       cycleValueContainer.innerHTML = "";
       cycleValueInput = null;
       cycleMonthInput = null;
@@ -2129,8 +2088,8 @@ var ImportantDaysView = class extends import_obsidian.ItemView {
 
         const daySelect = doc.createElement("select");
         const rebuildDays = () => {
-          const m = parseInt(monthSelect.value) || 1;
-          const maxDay = getDaysInMonth(2020, m - 1);
+          // The stored day is the requested day; clamp only when calculating an occurrence.
+          const maxDay = 31;
           const currentDay = daySelect.value ? parseInt(daySelect.value) : 1;
           daySelect.innerHTML = "";
           for (let d = 1; d <= maxDay; d++) {
@@ -2159,6 +2118,15 @@ var ImportantDaysView = class extends import_obsidian.ItemView {
         });
         cycleValueInput = weekSelect;
         cycleValueContainer.appendChild(weekSelect);
+      }
+      const saved = cycleDrafts.get(cycleType);
+      if (saved) {
+        if (cycleValueInput) cycleValueInput.value = saved[0];
+        if (cycleMonthInput) {
+          cycleMonthInput.value = saved[1];
+          cycleMonthInput.dispatchEvent(new win.Event("change"));
+          cycleDayInput.value = saved[2];
+        }
       }
     };
 
@@ -2277,6 +2245,7 @@ var ImportantDaysView = class extends import_obsidian.ItemView {
 
     lunarCheck.addEventListener("change", () => {
       const isLunar = lunarCheck.checked;
+      if (!isLunar) leapMonthCheck.checked = false;
       updateMonths(isLunar);
       updateDays(isLunar);
       dateLabel.textContent = isLunar ? tr("modal.lunarDate") : tr("modal.date");
@@ -2296,7 +2265,7 @@ var ImportantDaysView = class extends import_obsidian.ItemView {
       }
     });
 
-    if (editDay) {
+    if (editDay && editDay.type !== "cycle") {
       monthSelect.value = String(editDay.month);
       updateDays(editDay.isLunar);
       daySelect.value = String(editDay.day);
@@ -2331,6 +2300,7 @@ var ImportantDaysView = class extends import_obsidian.ItemView {
     lunarHint.textContent = tr("modal.lunarHint");
     modalNode.appendChild(lunarHint);
 
+    let savedLunar = null;
     const toggleInputMode = () => {
       const isCycle = typeSelect.value === "cycle";
       const isBirthday = typeSelect.value === "birthday";
@@ -2341,14 +2311,20 @@ var ImportantDaysView = class extends import_obsidian.ItemView {
       leapMonthGroup.classList.toggle("is-visible", !isCycle && isBirthday && lunarCheck.checked);
       lunarHint.style.display = isCycle || !isBirthday ? "none" : "block";
 
-      if (!isBirthday) {
-        if (lunarCheck.checked) {
-          lunarCheck.checked = false;
-          updateMonths(false);
-          updateDays(false);
-          dateLabel.textContent = tr("modal.date");
-        }
+      if (!isBirthday && lunarCheck.checked) {
+        savedLunar = { leap: leapMonthCheck.checked, day: daySelect.value, month: monthSelect.value, year: yearSelect.value };
+        lunarCheck.checked = false;
         leapMonthCheck.checked = false;
+        lunarCheck.dispatchEvent(new win.Event("change"));
+        savedLunar.clamped = daySelect.value;
+      } else if (isBirthday && savedLunar) {
+        if (yearSelect.value === savedLunar.year && monthSelect.value === savedLunar.month && daySelect.value === savedLunar.clamped) {
+          lunarCheck.checked = true;
+          leapMonthCheck.checked = savedLunar.leap;
+          lunarCheck.dispatchEvent(new win.Event("change"));
+          daySelect.value = savedLunar.day;
+        }
+        savedLunar = null;
       }
     };
 
@@ -2368,7 +2344,7 @@ var ImportantDaysView = class extends import_obsidian.ItemView {
           cycleMonthInput.dispatchEvent(new win.Event("change"));
         }
       } else if (editDay.cycleType === "weekly") {
-        if (cycleValueInput) cycleValueInput.value = editDay.cycleValue;
+        if (cycleValueInput) cycleValueInput.value = String(Number(editDay.cycleValue));
       }
     } else {
       updateCycleValueInput();
@@ -2398,24 +2374,24 @@ var ImportantDaysView = class extends import_obsidian.ItemView {
         const doDelete = async () => {
           deleteBtn.disabled = true;
           saveBtn.disabled = true;
-          const snapshot = this.days.slice();
+          if (this._saving) return;
+          this._saving = true;
           try {
-            const next = this.days.filter(d => !(d.id === editDay.id && d.type === editDay.type));
-            if (next.length === this.days.length) {
+            const next = draft.filter(d => !(d._key === editDay._key && d.type === editDay.type));
+            if (next.length === draft.length) {
               removeOverlay();
               throw new Error(tr("error.entryGone"));
             }
-            this.days = next;
-            await this.saveDays();
+            await this.saveDays(original, next);
             this.render();
             removeOverlay();
           } catch (e) {
-            this.days = snapshot;
+            this.plugin.refreshView();
             deleteBtn.disabled = false;
             saveBtn.disabled = false;
             console.error("删除失败:", e);
             new import_obsidian.Notice(e && e.message ? e.message : tr("notice.deleteFail"));
-          }
+          } finally { this._saving = false; }
         };
 
         const confirmModal = new import_obsidian.Modal(this.app);
@@ -2456,7 +2432,7 @@ var ImportantDaysView = class extends import_obsidian.ItemView {
     }
 
     cancelBtn.addEventListener("click", () => {
-      removeOverlay();
+      modal.close();
     });
 
     saveBtn.addEventListener("click", async () => {
@@ -2478,7 +2454,9 @@ var ImportantDaysView = class extends import_obsidian.ItemView {
         return;
       }
 
-      const snapshot = this.days.slice();
+      if (this._saving) { saveBtn.disabled = false; return; }
+      this._saving = true;
+      if (deleteBtn) deleteBtn.disabled = true;
       try {
         if (type === "cycle") {
           const cycleType = cycleTypeSelect.value;
@@ -2494,12 +2472,13 @@ var ImportantDaysView = class extends import_obsidian.ItemView {
             cycleValue = cycleValueInput ? cycleValueInput.value : "1";
           }
 
+          if (!isValidCycleValue(cycleType, cycleValue)) throw new Error(tr("notice.badDate"));
           const cycleId = `${name}-${cycleType}-${cycleValue}`;
 
-          const dupCycle = this.days.find(d =>
-            !(editDay && d.type === editDay.type && d.id === editDay.id) &&
+          const dupCycle = draft.find(d =>
+            !(editDay && d.type === editDay.type && d._key === editDay._key) &&
             d.type === "cycle" &&
-            d.id === cycleId
+            recordKey(d) === recordKey({ name, type, cycleType, cycleValue })
           );
           if (dupCycle) {
             new import_obsidian.Notice(tr("notice.dupCycle"));
@@ -2508,13 +2487,13 @@ var ImportantDaysView = class extends import_obsidian.ItemView {
           }
 
           if (editDay) {
-            const index = this.days.findIndex(d => d.id === editDay.id && d.type === editDay.type);
+            const index = draft.findIndex(d => d._key === editDay._key && d.type === editDay.type);
             if (index < 0) {
               removeOverlay();
               throw new Error(tr("error.entryGone"));
             }
-            this.days[index] = {
-              ...this.days[index],
+            draft[index] = {
+              ...draft[index],
               name,
               type,
               cycleType,
@@ -2522,7 +2501,7 @@ var ImportantDaysView = class extends import_obsidian.ItemView {
               id: cycleId
             };
           } else {
-            this.days.push({
+            draft.push({
               id: cycleId,
               name,
               type,
@@ -2534,7 +2513,7 @@ var ImportantDaysView = class extends import_obsidian.ItemView {
           const year = parseInt(yearSelect.value);
           const month = parseInt(monthSelect.value);
           const day = parseInt(daySelect.value);
-          const isLunar = lunarCheck.checked;
+          const isLunar = type === "birthday" && lunarCheck.checked;
           const isLeapMonth = isLunar && leapMonthCheck.checked;
 
           if (isNaN(year) || isNaN(month) || isNaN(day)) {
@@ -2546,10 +2525,10 @@ var ImportantDaysView = class extends import_obsidian.ItemView {
           const dateValue = `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
           const newId = `${name}-${dateValue}`;
 
-          const dupDay = this.days.find(d =>
-            !(editDay && d.type === editDay.type && d.id === editDay.id) &&
+          const dupDay = draft.find(d =>
+            !(editDay && d.type === editDay.type && d._key === editDay._key) &&
             d.type === type &&
-            d.id === newId
+            recordKey(d) === recordKey({ name, type, year, month, day, isLunar, isLeapMonth })
           );
           if (dupDay) {
             new import_obsidian.Notice(tr("notice.dupDay"));
@@ -2558,14 +2537,14 @@ var ImportantDaysView = class extends import_obsidian.ItemView {
           }
 
           if (editDay) {
-            const index = this.days.findIndex(d => d.id === editDay.id && d.type === editDay.type);
+            const index = draft.findIndex(d => d._key === editDay._key && d.type === editDay.type);
             if (index < 0) {
               removeOverlay();
               throw new Error(tr("error.entryGone"));
             }
-            this.days[index] = { ...this.days[index], name, type, year, month, day, isLunar, isLeapMonth, id: newId };
+            draft[index] = { ...draft[index], name, type, year, month, day, isLunar, isLeapMonth, id: newId };
           } else {
-            this.days.push({
+            draft.push({
               id: newId,
               name,
               type,
@@ -2578,14 +2557,18 @@ var ImportantDaysView = class extends import_obsidian.ItemView {
           }
         }
 
-        await this.saveDays();
+        await this.saveDays(original, draft);
         this.render();
         removeOverlay();
       } catch (e) {
-        this.days = snapshot;
+        this.plugin.refreshView();
         saveBtn.disabled = false;
         console.error("保存失败:", e);
         new import_obsidian.Notice(e && e.message ? e.message : tr("notice.saveFail"));
+      } finally {
+        this._saving = false;
+        if (deleteBtn) deleteBtn.disabled = false;
+        draft.splice(0, draft.length, ...original.days);
       }
     });
 
@@ -2595,16 +2578,50 @@ var ImportantDaysView = class extends import_obsidian.ItemView {
       }
     });
 
+    const fields = () => JSON.stringify([...modalNode.querySelectorAll("input,select")].map(el => el.type === "checkbox" ? el.checked : el.value));
+    const initial = fields();
+    const close = modal.close.bind(modal);
+    modal.close = () => {
+      if (!finished && !this._closed) {
+        if (this._saving || confirmModalRef) return;
+        if (fields() !== initial) {
+          const ask = new import_obsidian.Modal(this.app);
+          confirmModalRef = ask;
+          ask.modalEl.addClass("id-modal", "id-modal-confirm");
+          ask.contentEl.createEl("p", { text: tr("modal.discard") });
+          const row = ask.contentEl.createDiv("id-modal-btns");
+          const stay = row.createEl("button", { text: tr("modal.cancel") });
+          stay.onclick = () => ask.close();
+          row.createEl("button", { text: tr("modal.discardAction") }).onclick = () => { ask.close(); removeOverlay(); };
+          ask.onClose = () => { confirmModalRef = null; };
+          ask.open(); stay.focus();
+          return;
+        }
+      }
+      close();
+    };
+    const viewport = win.visualViewport;
+    const fit = () => {
+      modal.modalEl.style.setProperty("--id-visible", `${Math.min(win.innerHeight, viewport?.height || win.innerHeight)}px`);
+      const active = doc.activeElement;
+      if (modalNode.contains(active)) active.scrollIntoView({ block: "nearest" });
+    };
+    viewport?.addEventListener("resize", fit);
+    win.addEventListener("resize", fit);
     this._activeModal = modal;
     modal.open();
     modal.onClose = () => {
+      viewport?.removeEventListener("resize", fit);
+      win.removeEventListener("resize", fit);
       if (confirmModalRef) confirmModalRef.close();
       if (this._activeModal === modal) this._activeModal = null;
     };
-    saveBtn.focus();
+    fit();
+    if (!import_obsidian.Platform?.isMobile) nameInput.focus();
   }
 
   async onClose() {
+    this._closed = true;
     for (const t of this._pressTimers) {
       window.clearTimeout(t);
     }
@@ -2613,10 +2630,8 @@ var ImportantDaysView = class extends import_obsidian.ItemView {
       this._activeModal.close();
       this._activeModal = null;
     }
-    if (this._heightRaf) {
-      this._heightWindow.cancelAnimationFrame(this._heightRaf);
-      this._heightRaf = null;
-    }
+    this._cards?.clear();
+    this._signature = null;
   }
 };
 
@@ -2647,6 +2662,26 @@ var ImportantDaysSettingTab = class extends import_obsidian2.PluginSettingTab {
     const plugin = this.plugin;
     let pathText = null;
     let scanSetting = null;
+    const choices = storageEl.createDiv("id-path-choices");
+    const showChoices = paths => {
+      choices.empty();
+      for (const path of paths || []) {
+        const btn = choices.createEl("button", { text: path });
+        btn.onclick = async () => {
+          if (!(this.app.vault.getAbstractFileByPath(path) instanceof import_obsidian2.TFile)) {
+            new import_obsidian2.Notice(tr("notice.readFail"));
+            return;
+          }
+          if (await plugin.switchPath(path)) {
+            committed = path;
+            pathText?.setValue(path);
+            choices.empty();
+            paintScanRow();
+          }
+        };
+      }
+    };
+    showChoices(plugin._candidates);
     let committed = plugin.settings.dataFile;
 
     function paintScanRow() {
@@ -2667,26 +2702,22 @@ var ImportantDaysSettingTab = class extends import_obsidian2.PluginSettingTab {
           .setPlaceholder(tr("settings.path.ph"))
           .setValue(committed)
           .onChange((value) => {
-            pending = value.trim().replace(/\\/g, "/").replace(/^\/+|\/+$/g, "");
+            pending = value.trim().replace(/\\/g, "/");
           });
         text.inputEl.addEventListener("change", async () => {
-          const pathOk = pending
-            && pending.toLowerCase().endsWith(".md")
-            && !pending.split("/").some((seg) => seg === "..");
-          if (pending !== committed) {
-            if (pathOk) {
-              committed = pending;
-              plugin.settings.dataFile = pending;
-              await plugin.saveSettings();
-            } else {
+          const target = pending;
+          if (target !== committed) {
+            const node = this.app.vault.getAbstractFileByPath(target);
+            if (!validPath(target) || (node && !(node instanceof import_obsidian2.TFile))) {
               new import_obsidian2.Notice(tr("settings.path.invalid"));
-              text.setValue(committed);
-              pending = committed;
-            }
+            } else if (await plugin.switchPath(target)) committed = target;
+            text.setValue(committed);
+            pending = committed;
           }
-          plugin._preloadDays();
-          plugin.refreshView();
           paintScanRow();
+        });
+        text.inputEl.addEventListener("keydown", e => {
+          if (e.key === "Enter" && !e.isComposing) text.inputEl.blur();
         });
       });
 
@@ -2698,18 +2729,19 @@ var ImportantDaysSettingTab = class extends import_obsidian2.PluginSettingTab {
           btn.setButtonText(tr("settings.scan.busy"));
           btn.setDisabled(true);
           try {
+            const prior = plugin.settings.dataFile;
             const hits = await scanForDataFiles(this.app);
-            const found = hits.length > 0 ? hits[0] : null;
+            if (prior !== plugin.settings.dataFile || plugin._closed) return;
+            showChoices(hits.length > 1 ? hits : []);
             if (hits.length > 1) {
-              new import_obsidian2.Notice(tr("settings.scan.multi", { n: hits.length, list: hits.slice(1, 4).join(tr("list.sep")) }));
+              new import_obsidian2.Notice(tr("settings.scan.multi", { n: hits.length, list: hits.join(tr("list.sep")) }), 10000);
+              return;
             }
+            const found = hits[0];
             if (found && found !== plugin.settings.dataFile) {
-              plugin.settings.dataFile = found;
-              await plugin.saveSettings();
+              if (!await plugin.switchPath(found)) return;
               committed = found;
               if (pathText) pathText.setValue(found);
-              plugin._preloadDays();
-              plugin.refreshView();
               new import_obsidian2.Notice(tr("settings.scan.found", { path: found }));
             } else if (found) {
               new import_obsidian2.Notice(tr("settings.scan.same"));
@@ -2733,8 +2765,15 @@ var ImportantDaysSettingTab = class extends import_obsidian2.PluginSettingTab {
         .addToggle((toggle) => {
           toggle.setValue(plugin.settings.display[key]);
           toggle.onChange(async (value) => {
+            const old = plugin.settings.display[key];
             plugin.settings.display[key] = value;
-            await plugin.saveSettings();
+            toggle.setDisabled(true);
+            try { await plugin.saveSettings(); }
+            catch {
+              plugin.settings.display[key] = old;
+              toggle.setValue(old);
+              new import_obsidian2.Notice(tr("notice.saveFail"));
+            } finally { toggle.setDisabled(false); }
             plugin.refreshView();
           });
         });
@@ -2772,6 +2811,7 @@ async function scanForDataFiles(app) {
 
 var ImportantDaysPlugin = class extends import_obsidian2.Plugin {
   async onload() {
+    this._closed = false;
     applyLanguage();
     await this.loadSettings();
 
@@ -2786,28 +2826,36 @@ var ImportantDaysPlugin = class extends import_obsidian2.Plugin {
         } catch {
         }
       }
-      this.settings.dataFile = existingDefault || dataFormat(I18N_LANG).file;
-      await this.saveSettings();
+      const fallback = existingDefault || dataFormat(I18N_LANG).file;
+      this._scanPending = true;
       this.app.workspace.onLayoutReady(() => {
+        if (this._closed) return;
         this._scanTimer = window.setTimeout(async () => {
           try {
             const hits = await scanForDataFiles(this.app);
-            const found = hits.length > 0 ? hits[0] : null;
-            if (found && found !== this.settings.dataFile) {
-              this.settings.dataFile = found;
-              await this.saveSettings();
-              this._preloadDays();
-              this.refreshView();
+            if (this._closed || !this._scanPending || this.settings.dataFile || this._switching) return;
+            if (existingDefault && !hits.includes(existingDefault)) hits.push(existingDefault);
+            if (hits.length > 1) {
+              this._candidates = hits;
+              new import_obsidian2.Notice(tr("settings.scan.multi", { n: hits.length, list: hits.join(tr("list.sep")) }), 10000);
+            } else {
+              await this.switchPath(hits[0] || fallback);
             }
           } catch (e) {
             console.error("自动扫描数据文件失败:", e);
+          } finally {
+            this._scanPending = false;
+            if (!this.settings.dataFile && !this._closed) {
+              for (const {view} of this.app.workspace.getLeavesOfType(VIEW_TYPE_IMPORTANT_DAYS)) {
+                if (view instanceof ImportantDaysView) view.render();
+              }
+            }
           }
         }, 0);
       });
     }
 
-    this._daysCache = null;
-    this._preloadDays();
+    this._epoch = 0;
 
     this.registerView(
       VIEW_TYPE_IMPORTANT_DAYS,
@@ -2831,12 +2879,7 @@ var ImportantDaysPlugin = class extends import_obsidian2.Plugin {
       const today = formatDate(new Date());
       if (today !== this._lastRenderDate) {
         this._lastRenderDate = today;
-        const leaves = this.app.workspace.getLeavesOfType(VIEW_TYPE_IMPORTANT_DAYS);
-        for (const leaf of leaves) {
-          if (leaf.view instanceof ImportantDaysView) {
-            leaf.view.loadDays().then(() => leaf.view.render()).catch(() => {});
-          }
-        }
+        this.refreshView();
       }
     }, 60 * 1000));
 
@@ -2867,11 +2910,8 @@ var ImportantDaysPlugin = class extends import_obsidian2.Plugin {
     this.registerEvent(
       this.app.vault.on("rename", (file, oldPath) => {
         if (oldPath === this.settings.dataFile) {
-          if (file instanceof import_obsidian2.TFile) {
-            this.settings.dataFile = file.path;
-            this.saveSettings();
-          }
-          this.refreshView();
+          if (file instanceof import_obsidian2.TFile && validPath(file.path)) void this.switchPath(file.path);
+          else this.refreshView();
         } else if (file instanceof import_obsidian2.TFile && file.path === this.settings.dataFile) {
           this.refreshView();
         }
@@ -2893,16 +2933,67 @@ var ImportantDaysPlugin = class extends import_obsidian2.Plugin {
   }
 
   async saveSettings() {
-    await this.saveData(this.settings);
+    const save = () => this.saveData({ ...this.settings, display: { ...this.settings.display } });
+    const task = (this._settingsQueue || Promise.resolve()).then(save, save);
+    this._settingsQueue = task.catch(() => {});
+    return task;
   }
 
   _preloadDays() {
-    const file = this.app.vault.getAbstractFileByPath(this.settings.dataFile);
-    if (file instanceof import_obsidian2.TFile) {
-      this.app.vault.read(file).then((content) => {
-        this._daysCache = parseDays(content);
-      }).catch(() => {
-      });
+    this._epoch++;
+    this._reading = null;
+  }
+
+  async readSnapshot() {
+    const path = this.settings.dataFile, epoch = this._epoch;
+    if (!validPath(path) || this._switching || this._closed) return null;
+    if (this._reading?.path === path && this._reading.epoch === epoch) return this._reading.job;
+    const vault = this.app.vault, file = vault.getAbstractFileByPath(path) || null;
+    if (file && !(file instanceof import_obsidian2.TFile)) conflict();
+    const job = (async () => {
+      const text = file ? await vault.read(file) : "";
+      if (epoch !== this._epoch || path !== this.settings.dataFile || this._closed || (vault.getAbstractFileByPath(path) || null) !== file) return null;
+      return { path, file, text, days: parseDays(text) };
+    })();
+    this._reading = { path, epoch, job };
+    try { return await job; } finally { if (this._reading?.job === job) this._reading = null; }
+  }
+
+  broadcast(s, skip) {
+    for (const {view} of this.app.workspace.getLeavesOfType(VIEW_TYPE_IMPORTANT_DAYS)) {
+      if (view !== skip && view instanceof ImportantDaysView && !view._closed) {
+        view.acceptSnapshot(s);
+        view.render();
+      }
+    }
+  }
+
+  async switchPath(path) {
+    if (!validPath(path) || this._switching || this._closed) return false;
+    this._scanPending = false;
+    const before = this.settings.dataFile;
+    this._switching = true;
+    this.settings.dataFile = path;
+    try {
+      await this.saveSettings();
+      this._candidates = null;
+      for (const {view} of this.app.workspace.getLeavesOfType(VIEW_TYPE_IMPORTANT_DAYS)) {
+        if (view instanceof ImportantDaysView && view.rootEl && !view._closed) {
+          view._snapshot = null;
+          view.days = [];
+          view._signature = null;
+          view.rootEl.empty();
+          view.rootEl.createDiv("id-loading").textContent = tr("view.loading");
+        }
+      }
+      return true;
+    } catch {
+      this.settings.dataFile = before;
+      new import_obsidian2.Notice(tr("notice.saveFail"));
+      return false;
+    } finally {
+      this._switching = false;
+      this.refreshView();
     }
   }
 
@@ -2928,29 +3019,26 @@ var ImportantDaysPlugin = class extends import_obsidian2.Plugin {
   }
 
   refreshView() {
-    if (this._selfSaving) return;
-
-    if (this._refreshTimer) {
-      window.clearTimeout(this._refreshTimer);
-    }
-    this._refreshTimer = window.setTimeout(() => {
-      this._refreshTimer = null;
-      const leaves = this.app.workspace.getLeavesOfType(VIEW_TYPE_IMPORTANT_DAYS);
-      for (const leaf of leaves) {
-        if (leaf.view instanceof ImportantDaysView) {
-          leaf.view.loadDays().then(() => {
-            leaf.view.render();
-            this._daysCache = leaf.view.days.slice();
-          }).catch((e) => {
-            console.error("刷新视图失败:", e);
-            new import_obsidian2.Notice(tr("notice.readFail"));
-          });
+    if (this._closed) return;
+    this._preloadDays();
+    window.clearTimeout(this._refreshTimer);
+    this._refreshTimer = window.setTimeout(async () => {
+      if (!this.app.workspace.getLeavesOfType(VIEW_TYPE_IMPORTANT_DAYS).length) return;
+      try {
+        const s = await this.readSnapshot();
+        if (s) this.broadcast(s);
+      } catch {
+        new import_obsidian2.Notice(tr("notice.readFail"));
+        for (const { view } of this.app.workspace.getLeavesOfType(VIEW_TYPE_IMPORTANT_DAYS)) {
+          if (view instanceof ImportantDaysView && !view._snapshot && view.rootEl) view.render();
         }
       }
-    }, 200);
+    }, 150);
   }
 
+
   onunload() {
+    this._closed = true;
     if (this._scanTimer) {
       window.clearTimeout(this._scanTimer);
       this._scanTimer = null;
