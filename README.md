@@ -123,6 +123,10 @@ Important Days tracks anniversaries, birthdays, and recurring events in one plai
 
 ## 版本记录
 
+### 1.5.5（2027-01-01）
+
+- 修正右上角刷新、新增按钮在触屏点击后灰色背景消失的问题，保留键盘焦点提示，适配明暗主题。
+
 ### 1.5.4（2027-01-01）
 
 - 卡片显示选项使用 Obsidian 原生设置，即改即存。数据文件选择移到独立弹窗，扫描和取消不会切换文件。
