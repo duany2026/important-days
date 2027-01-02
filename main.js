@@ -2757,7 +2757,7 @@ var ImportantDaysSettingTab = class extends import_obsidian2.PluginSettingTab {
     };
     show(plugin._candidates);
     const actions = new import_obsidian2.Setting(fold);
-    actions.addButton(b => b.setButtonText(tr("settings.scan.btn")).onClick(async () => {
+    row.addButton(b => b.setButtonText(tr("settings.scan.btn")).onClick(async () => {
       b.setDisabled(true);
       try {
         const hits = await scanForDataFiles(this.app);
@@ -2767,6 +2767,7 @@ var ImportantDaysSettingTab = class extends import_obsidian2.PluginSettingTab {
       } catch { new import_obsidian2.Notice(tr("notice.readFail")); }
       finally { b.setDisabled(false); }
     }));
+    actions.settingEl.addClass("id-storage-actions");
     actions.addButton(b => b.setButtonText(tr("settings.discard")).onClick(() => { if (!busy) close(); }));
     actions.addButton(b => b.setCta().setButtonText(tr("settings.confirmStorage")).onClick(async () => {
       if (busy) return;
