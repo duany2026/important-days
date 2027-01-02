@@ -14,7 +14,12 @@ For a lunar birthday, enter the lunar year, which can differ from the Gregorian 
 
 ## Select a note
 
-Open the storage setting, choose Change, then rescan. Check candidates and save the intended path. Selecting a result alone does not commit it. Changing the path does not move old entries. If the file does not exist, adding an entry creates it. Card preferences control zodiac, constellation, lunar date and leap-month labels.
+1. In plugin settings, open **Data and storage → Change**. Choose **Rescan** next to the file path.
+2. If several notes have the same name, compare their full paths. Select the intended note and choose **Save**. **Cancel** keeps the previous path.
+
+Changing the path does not move existing entries. If the selected file does not exist, adding an entry creates it.
+
+Card preferences control zodiac, constellation, lunar date and leap-month labels.
 
 ```markdown
 # Important Days
